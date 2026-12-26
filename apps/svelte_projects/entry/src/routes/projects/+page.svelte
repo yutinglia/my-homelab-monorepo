@@ -6,14 +6,14 @@
         SiteFooter,
         SiteHeader,
     } from "@homelab/shared";
-    import * as m from "$lib/paraglide/messages.js";
-    import { locales, localizeHref, getLocale } from "$lib/paraglide/runtime";
-    import { base } from "$app/paths";
+    import * as m from "#lib/paraglide/messages.js";
+    import { locales, localizeHref, getLocale } from "#lib/paraglide/runtime.js";
+    import { asset } from "$app/paths";
     import { page } from "$app/state";
-    import { setupRevealMotion } from "$lib/reveal";
+    import { setupRevealMotion } from "#lib/reveal.ts";
 
-    const homeHref = $derived(`${base}${localizeHref("/")}`);
-    const projectsHref = $derived(`${base}${localizeHref("/projects")}`);
+    const homeHref = $derived(localizeHref("/"));
+    const projectsHref = $derived(localizeHref("/projects"));
     const profileHref = $derived(localizeHref("https://profile.yutinglia.com"));
 
     const navItems = $derived([
@@ -25,7 +25,7 @@
     const localeOptions = $derived(
         locales.map((locale) => ({
             locale,
-            href: `${base}${localizeHref(page.url.pathname, { locale })}`,
+            href: localizeHref(page.url.pathname, { locale }),
             label: locale === "en" ? m.lang_en() : m.lang_zh_hant(),
         })),
     );
@@ -50,7 +50,7 @@
             kicker: m.project_dial_kicker(),
             status: m.project_dial_status(),
             description: m.project_dial_description(),
-            image: `${base}/projects/dial-canvas-overview.svg`,
+            image: asset("projects/dial-canvas-overview.svg"),
             alt: m.project_dial_alt(),
             accent: "#ff917e",
             features: [
@@ -161,7 +161,7 @@
                     aria-label={m.project_setlist_open()}
                 >
                     <img
-                        src={`${base}/projects/setlist-og.png`}
+                        src={asset("projects/setlist-og.png")}
                         alt={m.project_setlist_alt()}
                         width="1731"
                         height="909"
@@ -239,7 +239,7 @@
                     aria-label={m.project_fennevia_github()}
                 >
                     <img
-                        src={`${base}/projects/fennevia-customize-hero.png`}
+                        src={asset("projects/fennevia-customize-hero.png")}
                         alt={m.project_fennevia_alt()}
                         width="1672"
                         height="941"
@@ -327,8 +327,7 @@
                         <div class="project-links">
                             {#each project.links as link}
                                 <a
-                                    class:project-link-primary={link.primary}
-                                    class="project-link"
+                                    class={["project-link", { "project-link-primary": link.primary }]}
                                     href={link.href}
                                     target="_blank"
                                     rel="noopener noreferrer"

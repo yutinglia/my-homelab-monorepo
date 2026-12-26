@@ -6,14 +6,14 @@
         SiteFooter,
         SiteHeader,
     } from "@homelab/shared";
-    import * as m from "$lib/paraglide/messages.js";
-    import { locales, localizeHref, getLocale } from "$lib/paraglide/runtime";
-    import { base } from "$app/paths";
+    import * as m from "#lib/paraglide/messages.js";
+    import { locales, localizeHref, getLocale } from "#lib/paraglide/runtime.js";
+    import { asset } from "$app/paths";
     import { page } from "$app/state";
-    import { setupRevealMotion } from "$lib/reveal";
+    import { setupRevealMotion } from "#lib/reveal.ts";
 
-    const homeHref = $derived(`${base}${localizeHref("/")}`);
-    const projectsHref = $derived(`${base}${localizeHref("/projects")}`);
+    const homeHref = $derived(localizeHref("/"));
+    const projectsHref = $derived(localizeHref("/projects"));
     const profileHref = $derived(localizeHref("https://profile.yutinglia.com"));
 
     const navItems = $derived([
@@ -25,7 +25,7 @@
     const localeOptions = $derived(
         locales.map((locale) => ({
             locale,
-            href: `${base}${localizeHref(page.url.pathname, { locale })}`,
+            href: localizeHref(page.url.pathname, { locale }),
             label: locale === "en" ? m.lang_en() : m.lang_zh_hant(),
         })),
     );
@@ -45,7 +45,7 @@
             title: m.project_dial_title(),
             kicker: m.project_dial_kicker(),
             description: m.entry_project_dial_short(),
-            image: `${base}/projects/dial-canvas-overview.svg`,
+            image: asset("projects/dial-canvas-overview.svg"),
             alt: m.project_dial_alt(),
             href: "https://github.com/yutinglia/dial-canvas",
             accent: "#ff917e",
@@ -176,7 +176,7 @@
                         aria-label={m.entry_featured_open()}
                     >
                         <img
-                            src={`${base}/projects/setlist-og.png`}
+                            src={asset("projects/setlist-og.png")}
                             alt={m.project_setlist_alt()}
                             width="1731"
                             height="909"
@@ -224,7 +224,7 @@
                         aria-label={m.project_fennevia_github()}
                     >
                         <img
-                            src={`${base}/projects/fennevia-customize-hero.png`}
+                            src={asset("projects/fennevia-customize-hero.png")}
                             alt={m.project_fennevia_alt()}
                             width="1672"
                             height="941"
