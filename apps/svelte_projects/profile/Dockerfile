@@ -1,9 +1,9 @@
 # Stage 1: Build
 FROM node:26-alpine AS builder
-RUN npm install --global pnpm@11.15.1
+RUN npm install --global pnpm@11.29.1
 
 WORKDIR /build
-COPY pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
 COPY shared/package.json shared/
 COPY profile/package.json profile/
 RUN pnpm install --frozen-lockfile

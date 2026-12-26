@@ -1,13 +1,13 @@
 <script lang="ts">
-    import { base } from "$app/paths";
+    import { asset } from "$app/paths";
     import { page } from "$app/state";
-    import ArrowUpRight from "$lib/components/ArrowUpRight.svelte";
-    import * as m from "$lib/paraglide/messages.js";
-    import { getLocale, locales, localizeHref } from "$lib/paraglide/runtime";
+    import ArrowUpRight from "#lib/components/ArrowUpRight.svelte";
+    import * as m from "#lib/paraglide/messages.js";
+    import { getLocale, locales, localizeHref } from "#lib/paraglide/runtime.js";
     import { AuroraVeil } from "@homelab/shared";
     import { onMount } from "svelte";
 
-    const profileHref = $derived(`${base}${localizeHref("/")}`);
+    const profileHref = $derived(localizeHref("/"));
 
     const navItems = $derived([
         { label: m.profile_nav_work(), href: "#work" },
@@ -18,7 +18,7 @@
     const localeOptions = $derived(
         locales.map((locale) => ({
             locale,
-            href: `${base}${localizeHref(page.url.pathname, { locale })}`,
+            href: localizeHref(page.url.pathname, { locale }),
             label: locale === "en" ? m.lang_en() : m.lang_zh_hant(),
         })),
     );
@@ -31,7 +31,7 @@
             kicker: m.project_setlist_kicker(),
             status: m.project_live(),
             description: m.project_setlist_description(),
-            image: `${base}/projects/setlist-og.png`,
+            image: asset("projects/setlist-og.png"),
             alt: m.project_setlist_alt(),
             width: 1731,
             height: 909,
@@ -56,7 +56,7 @@
             kicker: m.project_fennevia_kicker(),
             status: m.project_fennevia_status(),
             description: m.project_fennevia_description(),
-            image: `${base}/projects/fennevia-customize-hero.png`,
+            image: asset("projects/fennevia-customize-hero.png"),
             alt: m.project_fennevia_alt(),
             width: 1672,
             height: 941,
@@ -76,7 +76,7 @@
             kicker: m.project_dial_kicker(),
             status: m.project_dial_status(),
             description: m.project_dial_description(),
-            image: `${base}/projects/dial-canvas-overview.svg`,
+            image: asset("projects/dial-canvas-overview.svg"),
             alt: m.project_dial_alt(),
             width: 1600,
             height: 900,
@@ -299,8 +299,7 @@
                             <div class="project-links">
                                 {#each project.links as link}
                                     <a
-                                        class:project-link-primary={link.primary}
-                                        class="project-link"
+                                        class={["project-link", { "project-link-primary": link.primary }]}
                                         href={link.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
